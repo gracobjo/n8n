@@ -12,11 +12,17 @@ Este repositorio incluye automatizaciones, scripts auxiliares y documentación e
 
 ### Arranque rápido local
 
+Abre PowerShell **desde cualquier carpeta** y ejecuta (ruta absoluta, funciona igual desde cualquier ubicación):
+
 ```powershell
-powershell -File .\start-n8n.ps1
+powershell -File C:\Users\chuwi\Documents\n8n\start-n8n.ps1
 ```
 
-Configura `NODES_EXCLUDE=[]`, `N8N_RESTRICT_FILE_ACCESS_TO`, `N8N_COMMUNITY_PACKAGES_ENABLED=true` y `GENERIC_TIMEZONE=Europe/Madrid`, y arranca `npx n8n` en `http://localhost:5678`.
+El script imprime las variables aplicadas y la línea `Starting n8n desde C:\n8n-app\node_modules\.bin\n8n.cmd...`, que confirma que arranca la instalación local (2.50.11) y no un `npx` efímero. El editor queda en `http://localhost:5678`; deja esa terminal abierta mientras uses n8n (cerrarla detiene la instancia).
+
+El script fija `NODES_EXCLUDE=[]`, `N8N_RESTRICT_FILE_ACCESS_TO`, `N8N_COMMUNITY_PACKAGES_ENABLED=true` y `GENERIC_TIMEZONE=Europe/Madrid`; solo si faltara el binario de `C:\n8n-app` haría *fallback* a `npx n8n`.
+
+Para cambiar de versión: edita `n8n` en `C:\n8n-app\package.json` y ejecuta `npm install` dentro de `C:\n8n-app`; el siguiente arranque con `start-n8n.ps1` usará la nueva versión.
 
 ### Índice de documentación y workflows
 

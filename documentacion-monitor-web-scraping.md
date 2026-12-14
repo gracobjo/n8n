@@ -77,7 +77,7 @@ Detalle operativo también en [`configurar-monitor-web-scraping.md`](./configura
 
 ### Instalación local (resumen)
 
-1. **Settings → Community nodes** → `n8n-nodes-puppeteer` → reiniciar n8n.
+1. **Settings → Community nodes** → `n8n-nodes-puppeteer` → reiniciar n8n (relanzar [`start-n8n.ps1`](./start-n8n.ps1); binario en `C:\n8n-app\node_modules\.bin\n8n.cmd`).
 2. Instalar Chrome de Puppeteer (versión pedida en el error, p. ej. 148) vía CLI de `@puppeteer/browsers` dentro de `...\n8n-nodes-puppeteer\node_modules\puppeteer`.
 3. Asegurar binario en `C:\Users\<user>\.cache\puppeteer\chrome\win64-<ver>\...` (junction/copia si hace falta).
 4. Opcional: **Options → Executable path** = Chrome del sistema.

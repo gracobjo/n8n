@@ -16,5 +16,13 @@ $env:GENERIC_TIMEZONE = 'Europe/Madrid'
 Write-Host "NODES_EXCLUDE=$env:NODES_EXCLUDE"
 Write-Host "N8N_RESTRICT_FILE_ACCESS_TO=$env:N8N_RESTRICT_FILE_ACCESS_TO"
 Write-Host "GENERIC_TIMEZONE=$env:GENERIC_TIMEZONE"
-Write-Host "Starting n8n..."
-npx n8n
+
+# Instalación local de n8n (C:\n8n-app); si no existe, fallback a npx n8n
+$n8nBin = 'C:\n8n-app\node_modules\.bin\n8n.cmd'
+if (Test-Path $n8nBin) {
+  Write-Host "Starting n8n desde $n8nBin..."
+  & $n8nBin
+} else {
+  Write-Host "$n8nBin no encontrado; arrancando con npx n8n..."
+  npx n8n
+}

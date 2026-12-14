@@ -1,6 +1,6 @@
 # Workflows de sistemas en n8n local (Windows)
 
-Guía para montar los 5 patrones de automatización de sistemas que propones, **adaptados a Windows** (PowerShell / CMD) y a n8n self-hosted (`npx n8n`). Incluye seguridad del nodo **Execute Command** y el nodo **SSH**.
+Guía para montar los 5 patrones de automatización de sistemas que propones, **adaptados a Windows** (PowerShell / CMD) y a n8n self-hosted (instalación local en `C:\n8n-app`; arranque con [`start-n8n.ps1`](./start-n8n.ps1)). Incluye seguridad del nodo **Execute Command** y el nodo **SSH**.
 
 **Documentación completa** (RF/RNF, casos de uso, UML, Drive): [`documentacion-workflows-sistemas.md`](./documentacion-workflows-sistemas.md) — fichas en [§2](./documentacion-workflows-sistemas.md#2-fichas-por-workflow-lectura-rápida).
 
@@ -49,18 +49,20 @@ En n8n **2.x** el Schedule / triggers activos ejecutan la versión **publicada**
 
 ### Arranque persistente (recomendado)
 
-Las variables ya están fijadas a nivel **Usuario** Windows. Arranca con el script (o `npx n8n` en una terminal **nueva**):
+Las variables ya están fijadas a nivel **Usuario** Windows. Arranca con el script (o con el binario de `C:\n8n-app` en una terminal **nueva**; `npx n8n` solo como *fallback*):
 
 ```powershell
 powershell -File C:\Users\chuwi\Documents\n8n\start-n8n.ps1
 ```
+
+La consola debe mostrar `Starting n8n desde C:\n8n-app\node_modules\.bin\n8n.cmd...` (instalación local 2.50.11). Si apareciera `arrancando con npx n8n...`, revisa que `C:\n8n-app\node_modules\.bin\n8n.cmd` exista.
 
 Equivalente manual (misma sesión):
 
 ```powershell
 $env:NODES_EXCLUDE = '[]'
 $env:N8N_RESTRICT_FILE_ACCESS_TO = "$env:USERPROFILE\n8n-backups;$env:USERPROFILE\n8n-backup-origen;$env:USERPROFILE\.n8n-files"
-npx n8n
+& C:\n8n-app\node_modules\.bin\n8n.cmd   # o npx n8n si el binario no existe
 ```
 
 Variables de Usuario (ya aplicadas una vez; reaplicar si cambias de PC):
@@ -158,7 +160,7 @@ En el IF: si el comando falla (exit code ≠ 0) → alerta.
 
 ### Alerta sugerida
 
-Asunto: `⚠️ Uptime — {{ $json.url }} no responde`  
+Asunto: `⚠️ Uptime — {{ $json.url }} no responde`
 Cuerpo: status, error, hora.
 
 ---

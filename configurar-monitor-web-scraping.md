@@ -26,7 +26,7 @@ npm install puppeteer
 # → Error: Unsupported URL Type "workspace:"
 ```
 
-### Instalación (Windows + npx n8n)
+### Instalación (Windows + n8n local en `C:\n8n-app`)
 
 1. n8n → **Settings → Community nodes → Install** → `n8n-nodes-puppeteer` → reiniciar n8n.
 2. Si falta Chrome para Puppeteer (`Could not find Chrome ver. 148…`):
@@ -46,7 +46,7 @@ New-Item -ItemType Directory -Force -Path $dst | Out-Null
 cmd /c "mklink /J `"$dst\win64-148.0.7778.97`" `"$src`""
 ```
 
-4. Reinicia n8n (`npx n8n`).
+4. Reinicia n8n (vuelve a lanzar [`start-n8n.ps1`](./start-n8n.ps1)).
 
 ### Sustituir ScraperAPI por Puppeteer en el canvas
 
@@ -147,7 +147,7 @@ Si prefieres no crear credencial, al arrancar n8n:
 
 ```powershell
 $env:SCRAPERAPI_KEY = "pega_aqui_tu_api_key"
-n8n start
+& C:\n8n-app\node_modules\.bin\n8n.cmd start
 ```
 
 Y en el nodo HTTP, añade un query param `api_key` = `={{ $env.SCRAPERAPI_KEY }}` (y quita la autenticación Query Auth). En muchas instalaciones Community `$env` está restringido; si falla, usa la credencial.

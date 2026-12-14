@@ -1,7 +1,7 @@
 # Manual de usuario — Automatización de sistemas (n8n local)
 
-**Audiencia:** operador / usuario final que arranca n8n, recibe alertas y deja ficheros en carpetas vigiladas.  
-**Producto:** suite de workflows de sistemas en n8n **2.22.x Self Hosted** (Windows).  
+**Audiencia:** operador / usuario final que arranca n8n, recibe alertas y deja ficheros en carpetas vigiladas.
+**Producto:** suite de workflows de sistemas en n8n **2.50.11 Self Hosted** (Windows, instalación local en `C:\n8n-app`).
 **Documentación técnica:** [`documentacion-workflows-sistemas.md`](./documentacion-workflows-sistemas.md) · Guía paso a paso: [`configurar-workflows-sistemas.md`](./configurar-workflows-sistemas.md)
 
 ---
@@ -23,16 +23,18 @@ No sustituye antivirus, SIEM ni un backup empresarial cifrado. Es un kit persona
 
 ## 2. Arranque diario
 
-1. Abre PowerShell y ejecuta:
+1. Abre PowerShell y ejecuta (sirve desde cualquier carpeta):
 
 ```powershell
 powershell -File C:\Users\chuwi\Documents\n8n\start-n8n.ps1
 ```
 
-2. Espera a que n8n esté listo y abre el editor (normalmente `http://localhost:5678`).
+2. Verás las variables aplicadas y, a continuación, la línea `Starting n8n desde C:\n8n-app\node_modules\.bin\n8n.cmd...`: esa es la señal de que arranca la instalación local (2.50.11). Si en su vez vieras `arrancando con npx n8n...`, la instalación local no se encontró.
+3. Espera a que n8n esté listo y abre el editor (normalmente `http://localhost:5678`).
+4. No cierres esa terminal mientras quieras tener n8n en marcha: al cerrarla, la instancia se detiene.
 3. Comprueba que los workflows importantes están **Active** y **Published** (en n8n 2.x el horario usa la versión publicada).
 
-Si n8n no arranca o faltan nodos “Local File Trigger” / “Execute Command”, cierra la terminal, ábrela de nuevo (para cargar variables de Usuario) y vuelve a lanzar `start-n8n.ps1`.
+Si n8n no arranca o faltan nodos “Local File Trigger” / “Execute Command”, cierra la terminal, ábrela de nuevo (para cargar variables de Usuario) y vuelve a lanzar `start-n8n.ps1`. El script usa la instalación local de `C:\n8n-app` (n8n 2.50.11) y solo recurre a `npx n8n` si esa instalación no existe.
 
 ---
 
@@ -114,8 +116,8 @@ Si Gmail falla con *refresh token invalid/expired*: reconecta la credencial Gmai
 
 Tras **cualquier** cambio en el editor (texto de email, nodos, credenciales en el canvas):
 
-1. Guarda  
-2. Pulsa **Publish**  
+1. Guarda
+2. Pulsa **Publish**
 3. Deja el workflow **Active**
 
 Si no publicas, el Schedule de las 03:00 sigue con la versión antigua.

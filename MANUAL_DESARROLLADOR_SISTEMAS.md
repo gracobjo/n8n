@@ -1,7 +1,7 @@
 # Manual de desarrollador — Automatización de sistemas (n8n local)
 
-**Audiencia:** quien modifica workflows JSON, scripts PowerShell o la documentación del kit de sistemas.  
-**Stack:** n8n 2.22.x self-hosted (Windows), PowerShell, Gmail/Drive/Telegram OAuth.  
+**Audiencia:** quien modifica workflows JSON, scripts PowerShell o la documentación del kit de sistemas.
+**Stack:** n8n 2.50.11 self-hosted (Windows, instalación local en `C:\n8n-app`), PowerShell, Gmail/Drive/Telegram OAuth.
 **Índice técnico:** [`documentacion-workflows-sistemas.md`](./documentacion-workflows-sistemas.md) · Operativa: [`configurar-workflows-sistemas.md`](./configurar-workflows-sistemas.md) · Usuario: [`MANUAL_USUARIO_SISTEMAS.md`](./MANUAL_USUARIO_SISTEMAS.md)
 
 ---
@@ -11,7 +11,8 @@
 ```text
 ┌─────────────────────────────────────────────────────────────┐
 │  PC Windows                                                 │
-│  start-n8n.ps1 → env (NODES_EXCLUDE, RESTRICT, TZ) → n8n    │
+│  start-n8n.ps1 → env (NODES_EXCLUDE, RESTRICT, TZ)         │
+│    → C:\n8n-app\node_modules\.bin\n8n.cmd (fallback npx)  │
 │       │                                                     │
 │       ├─ Workflows (JSON publicados)                        │
 │       │    Uptime | Backup | Vigilancia | Telegram          │
@@ -39,7 +40,7 @@ Los “componentes” de dominio no son clases Java: son **nodos n8n + scripts +
 | `workflows/rotar-backups.ps1` | Retención local keep-1 + cascada `-AfterMode` |
 | `workflows/seleccionar-retencion-drive.js` | Code: qué ZIPs borrar en Drive |
 | `workflows/parsear-resultado-backup-canvas.js` | Code: parseo stdout (sin `$('Rutas…')`) |
-| `start-n8n.ps1` | Arranque con env correctas |
+| `start-n8n.ps1` | Arranque con env correctas; lanza el binario de `C:\n8n-app` (fallback `npx n8n`) |
 
 Credenciales en JSON de plantilla usan placeholders (`REEMPLAZAR_ID_CREDENCIAL`, `PEGAR_ID_CARPETA_GOOGLE_DRIVE`). En el canvas real del usuario los IDs son los de su instancia.
 

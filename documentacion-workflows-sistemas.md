@@ -17,7 +17,7 @@ Documentación de **requisitos funcionales/no funcionales**, **casos de uso**, *
 | Parsear resultado (JS) | [`workflows/parsear-resultado-backup-canvas.js`](./workflows/parsear-resultado-backup-canvas.js) |
 | Telegram programado | [`workflows/telegram-mensaje-programado.json`](./workflows/telegram-mensaje-programado.json) · guía [`configurar-telegram-mensajes.md`](./configurar-telegram-mensajes.md) |
 
-n8n de referencia: **2.22.6 (Self Hosted)** vía `npx n8n` / `start-n8n.ps1`.
+n8n de referencia: **2.50.11 (Self Hosted)** instalado localmente en `C:\n8n-app` (`package.json` con dependencia `n8n ^2.50.11`). Arranque con [`start-n8n.ps1`](./start-n8n.ps1), que lanza `C:\n8n-app\node_modules\.bin\n8n.cmd` y, si no existe, hace *fallback* a `npx n8n`.
 
 ---
 
@@ -194,16 +194,18 @@ Quedan fijadas a nivel **User** (nuevas terminales / sesión tras relogin o abri
 Script equivalente: [`start-n8n.ps1`](./start-n8n.ps1).
 
 ```powershell
-# Arranque recomendado
+# Arranque recomendado (desde cualquier carpeta)
 powershell -File C:\Users\chuwi\Documents\n8n\start-n8n.ps1
 ```
+
+Salida esperada en consola: las tres variables (`NODES_EXCLUDE`, `N8N_RESTRICT_FILE_ACCESS_TO`, `GENERIC_TIMEZONE`) y `Starting n8n desde C:\n8n-app\node_modules\.bin\n8n.cmd...`. Esa última línea confirma el arranque de la instalación local 2.50.11; el mensaje `arrancando con npx n8n...` solo aparece como *fallback* si el binario no existe.
 
 Si la sesión actual se abrió **antes** de fijar las variables de Usuario, cierra la terminal o exporta en la sesión:
 
 ```powershell
 $env:NODES_EXCLUDE = '[]'
 $env:N8N_RESTRICT_FILE_ACCESS_TO = "$env:USERPROFILE\n8n-backups;$env:USERPROFILE\n8n-backup-origen;$env:USERPROFILE\.n8n-files"
-npx n8n
+& C:\n8n-app\node_modules\.bin\n8n.cmd   # o npx n8n si el binario no existe
 ```
 
 ---
@@ -321,8 +323,8 @@ Scopes habituales del nodo: acceso a archivos de Drive del usuario autenticado (
 https://drive.google.com/drive/folders/<ID_DE_TU_CARPETA>
 ```
 
-3. Copia solo el ID tras `/folders/`.  
-   **No** uses la URL de «Mi unidad» (`.../my-drive`).  
+3. Copia solo el ID tras `/folders/`.
+   **No** uses la URL de «Mi unidad» (`.../my-drive`).
    Un ID de carpeta eliminada provoca `404 File not found: <id>`.
 
 Ejemplo histórico (invalidado si se borró la carpeta): `18NmjbymVBtT4BTQuIHUg-7kEhFBswO2r`.
