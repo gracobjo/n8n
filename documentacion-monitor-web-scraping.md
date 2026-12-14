@@ -36,7 +36,8 @@ flowchart LR
     U[Actualizar fila]
   end
   S --> H --> F --> I --> A --> E --> V
-  V -->|alerta| G --> U
+  V -->|alerta| G
+  V -->|alerta| U
   V -->|sin alerta| U
   U --> I
 ```
@@ -66,6 +67,7 @@ flowchart LR
 - Puppeteer **no** está en n8n core; instalar en `%USERPROFILE%\.n8n`, **nunca** con `npm install` en el monorepo git (`workspace:*`).
 - Variables UI (`$vars`) son de plan de pago; la API key de ScraperAPI va en credencial **Query Auth**.
 - Tras Puppeteer, el nodo HTML debe leer **`body`**, no `data`.
+- **Actualizar fila** debe ir cableado **en paralelo** a **Gmail alerta** en la rama `true` de **IF alerta** (no encadenado tras Gmail); si Gmail falla por OAuth y está en serie, la hoja deja de actualizar `Ultimo_Valor`.
 
 ---
 
@@ -88,6 +90,7 @@ Detalle operativo también en [`configurar-monitor-web-scraping.md`](./configura
 | Puppeteer | Operation | Fixed **Get Page Content** | `operation: "=getPageContent"` / fallos raros |
 | Puppeteer | Options → Executable path | Ruta a `chrome.exe` | `Could not find Chrome (ver. …)` |
 | Extraer con CSS | JSON Property | **`body`** (Puppeteer) o `data` (ScraperAPI) | `No property named "data" exists!` |
+| IF alerta → Actualizar fila | Cableado | En paralelo a **Gmail alerta** (rama `true`) y directo en rama `false` | Si Gmail falla (OAuth), `Ultimo_Valor` no se actualiza |
 | ScraperAPI | `premium` / `ultra_premium` | `true` en dominios protegidos | 500 Protected domains… |
 
 ### Matriz tienda × motor (experiencia de este proyecto)
@@ -208,7 +211,6 @@ flowchart TB
   CU05 --> CU06
   CU06 --> CU07
   CU06 --> CU08
-  CU07 --> CU08
   CU09 -.-> CU06
 ```
 
@@ -245,8 +247,8 @@ Componentes (no son clases Java; son nodos/módulos del workflow):
 | CssExtractor | `html` extractHtmlContent | Aplicar CSS de la fila |
 | AlertEvaluator | Code `evaluar-alerta-scraping.js` | Condiciones + parseo numérico ES |
 | MediaMarktExtractor | Code `extraer-precio-mediamarkt.js` | Alternativa JSON-LD (opcional) |
-| AlertGateway | `if` + `gmail` | Ramificar y notificar |
-| SheetsWriter | `googleSheets` update | Match `row_number` |
+| AlertGateway | `if` + `gmail` | Ramificar: en `alerta=true` dispara `NotificadorGmail` y `SheetsWriter` **en paralelo**; en `false` solo `SheetsWriter` |
+| SheetsWriter | `googleSheets` update | Match `row_number` (siempre se ejecuta tras evaluar, falle o no Gmail) |
 
 ### 5.2 Diagrama de clases (UML)
 
@@ -390,10 +392,17 @@ sequenceDiagram
     MW->>Ev: evaluar(pagina, valorExtraido)
     Ev-->>MW: resultado (alerta?)
     alt alerta = true
-      MW->>Mail: enviar(resultado)
-      Mail-->>MW: ok
+      par en paralelo (un fallo en Gmail no bloquea la hoja)
+        MW->>Mail: enviar(resultado)
+        Mail-->>MW: ok / error OAuth
+      and
+        MW->>Repo: actualizarEstado(rowNumber, extraido, ahora)
+        Repo-->>MW: ok
+      end
+    else alerta = false
+      MW->>Repo: actualizarEstado(rowNumber, extraido, ahora)
+      Repo-->>MW: ok
     end
-    MW->>Repo: actualizarEstado(rowNumber, extraido, ahora)
   end
 ```
 
@@ -468,3 +477,4 @@ flowchart LR
 |-------|--------|
 | 2026-09-03 | Versión inicial: usuario, desarrollador, funcionalidades, CU y UML (clases, objetos, secuencia, casos de uso) |
 | 2026-09-04 | Puppeteer local: instalación Windows, Options (URL/Operation/Executable path), `body` vs `data`, matriz tiendas (ASUS 403, MediaMarkt premium) |
+| 2026-10-11 | Cableado en paralelo de `Actualizar fila` junto a `Gmail alerta` (actualiza `Ultimo_Valor` aunque falle Gmail); refuerzo de `JSON Property = body` tras Puppeteer |

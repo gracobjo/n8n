@@ -96,8 +96,8 @@ Crea un Google Sheet: **Control Convocatorias JCyL**.
 
 ### Filas de ejemplo
 
-| Nombre | URL | Activo | Palabras_clave | Ultima_Fecha_Extraida | Ultima_Comprobacion |
-|--------|-----|--------|----------------|----------------------|---------------------|
+| Nombre | URL | URLs_Adicionales | Activo | Palabras_clave | Ultima_Fecha_Extraida | Ultima_Comprobacion |
+|--------|-----|------------------|--------|----------------|----------------------|---------------------|
 | Técnico-a Soporte Informático | `https://empleopublico.jcyl.es/.../1285519792195/Empleo` | `https://empleopublico.jcyl.es/.../1285670309856/Empleo?plantillaObligatoria=...` | SI | informática | Pendiente | Pendiente |
 | Técnico-a Gestión Informática (PI) | `https://empleopublico.jcyl.es/.../Empleo` | *(vacío)* | SI | informática | Pendiente | Pendiente |
 | Educador-a Centros (2022) | *(pega URL principal)* | *(vacío)* | SI | educación | Pendiente | Pendiente |
@@ -122,7 +122,7 @@ URLs_Adicionales → https://.../1285670309856/Empleo?plantillaObligatoria=17Pla
 
 El monitor concatena ambas en columna **F** (`[principal] … || [fase] …`).
 
-> **`Pendiente` en columna E:** primera ejecución guarda baseline **sin email**. Pon `NO` en **Activo** para pausar una convocatoria sin borrar la fila.
+> **`Pendiente` en columna F (`Ultima_Fecha_Extraida`):** primera ejecución guarda baseline **sin email**. Pon `NO` en **Activo** para pausar una convocatoria sin borrar la fila.
 
 ### Filtro por palabras clave (Workflow B)
 
@@ -444,7 +444,7 @@ Para ampliar el descubrimiento a más páginas (p. ej. paginación 1–3 de «Em
 
 1. Deja **2 filas** con `Activo=SI` y `Ultima_Fecha_Extraida=Pendiente`.
 2. **Execute workflow** → ambas filas se actualizan, **sin emails**.
-3. Cambia **B2** (columna E de una fila) a `Prueba` → ejecuta → **1 email** por fila cambiada.
+3. Cambia **F2** (`Ultima_Fecha_Extraida` de una fila) a `Prueba` → ejecuta → **1 email** por fila cambiada.
 4. **Publish**.
 
 ### Descubrimiento (Workflow B)

@@ -6,6 +6,29 @@ Fair-code platform to build and deploy AI agents and workflows. Combine a visual
 
 ![n8n.io - Screenshot](https://raw.githubusercontent.com/n8n-io/n8n/master/assets/n8n-screenshot-readme.png)
 
+## Documentación y workflows locales (este repositorio)
+
+Este repositorio incluye automatizaciones, scripts auxiliares y documentación en español para ejecutar n8n en **Windows (Self-Hosted)** con [`start-n8n.ps1`](./start-n8n.ps1).
+
+### Arranque rápido local
+
+```powershell
+powershell -File .\start-n8n.ps1
+```
+
+Configura `NODES_EXCLUDE=[]`, `N8N_RESTRICT_FILE_ACCESS_TO`, `N8N_COMMUNITY_PACKAGES_ENABLED=true` y `GENERIC_TIMEZONE=Europe/Madrid`, y arranca `npx n8n` en `http://localhost:5678`.
+
+### Índice de documentación y workflows
+
+| Área | Guías y manuales | Documentación técnica / UML | Artefactos en `workflows/` |
+|------|------------------|-----------------------------|----------------------------|
+| **Sistemas (Uptime, Backup + Drive, Vigilancia, Telegram)** | [Manual de usuario](./MANUAL_USUARIO_SISTEMAS.md) · [Guía operativa](./configurar-workflows-sistemas.md) · [Telegram programado](./configurar-telegram-mensajes.md) | [Manual de desarrollador](./MANUAL_DESARROLLADOR_SISTEMAS.md) · [Especificación y UML](./documentacion-workflows-sistemas.md) | [`sistemas-uptime-health.json`](./workflows/sistemas-uptime-health.json) · [`sistemas-backup-rotacion.json`](./workflows/sistemas-backup-rotacion.json) · [`sistemas-vigilancia-carpeta.json`](./workflows/sistemas-vigilancia-carpeta.json) · [`telegram-mensaje-programado.json`](./workflows/telegram-mensaje-programado.json) · [`backup-carpeta.ps1`](./workflows/backup-carpeta.ps1) · [`rotar-backups.ps1`](./workflows/rotar-backups.ps1) · [`seleccionar-retencion-drive.js`](./workflows/seleccionar-retencion-drive.js) · [`parsear-resultado-backup-canvas.js`](./workflows/parsear-resultado-backup-canvas.js) |
+| **Monitor web scraping (ScraperAPI / Puppeteer)** | [Guía de configuración](./configurar-monitor-web-scraping.md) | [Documentación y UML](./documentacion-monitor-web-scraping.md) | [`monitor-web-scraping.json`](./workflows/monitor-web-scraping.json) · [`filtrar-activas-scraping.js`](./workflows/filtrar-activas-scraping.js) · [`evaluar-alerta-scraping.js`](./workflows/evaluar-alerta-scraping.js) · [`extraer-precio-mediamarkt.js`](./workflows/extraer-precio-mediamarkt.js) |
+| **Monitor convocatorias JCyL** | [Guía de configuración](./configurar-monitor-jcyl-convocatorias.md) | — | [`monitor-jcyl-convocatorias.json`](./workflows/monitor-jcyl-convocatorias.json) · [`monitor-jcyl-descubrir-nuevas.json`](./workflows/monitor-jcyl-descubrir-nuevas.json) · [`extraer-jcyl-code.js`](./workflows/extraer-jcyl-code.js) |
+| **Gmail → Google Sheets** | [Guía de configuración](./configurar-gmail-sheets.md) | — | [`Gmail-_Google Sheets.json`](./Gmail-_Google%20Sheets.json) |
+
+> **Nota n8n 2.x:** tras cualquier cambio en el canvas de un workflow hay que pulsar **Publish** para que los triggers programados ejecuten la versión actualizada.
+
 ## Key Capabilities
 
 - **AI-Native Automation Platform**: Build and operationalize AI workflows and multi-step agents using your own data, models, and tools
